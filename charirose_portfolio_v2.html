@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charirose Padua – Virtual Assistant Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --navy:    #2E1A47;
+  --navy2:   #1E1030;
+  --gold1:   #5B3A1A;
+  --gold2:   #8B5A1E;
+  --gold3:   #C49A4E;
+  --gold4:   #E8C97A;
+  --cream:   #F5F0E8;
+  --white:   #FFFFFF;
+  --muted:   rgba(245,240,232,0.6);
+  --border:  rgba(196,154,78,0.25);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--navy2);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ══ NAV ══ */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  padding: 16px 40px;
+  background: rgba(30,16,48,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight:700; font-style:italic;
+  color: var(--gold3);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+.nav-links { display:flex; gap:28px; list-style:none; }
+.nav-links a {
+  font-size: 11px; color: var(--muted);
+  text-decoration:none; letter-spacing:0.2em; text-transform:uppercase; font-weight:500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold3); }
+@media(max-width:600px){ .nav-links { display:none; } }
+
+/* ══ HERO ══ */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(145deg, var(--navy) 0%, var(--navy2) 60%, #12082A 100%);
+  display: flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align: center; padding: 100px 24px 80px; position:relative; overflow:hidden;
+}
+
+/* decorative rings */
+.hero-ring {
+  position:absolute; border-radius:50%;
+  border: 1px solid var(--border);
+  animation: spin 20s linear infinite;
+}
+.ring1 { width:500px; height:500px; top:50%; left:50%; transform:translate(-50%,-50%); }
+.ring2 { width:700px; height:700px; top:50%; left:50%; transform:translate(-50%,-50%); animation-duration:30s; animation-direction:reverse; }
+.ring3 { width:900px; height:900px; top:50%; left:50%; transform:translate(-50%,-50%); animation-duration:40s; }
+@keyframes spin { from{transform:translate(-50%,-50%) rotate(0deg);} to{transform:translate(-50%,-50%) rotate(360deg);} }
+
+/* gold glow blobs */
+.glow { position:absolute; border-radius:50%; filter:blur(90px); opacity:0.18; }
+.glow1 { width:400px; height:400px; background:var(--gold2); top:-80px; left:-80px; }
+.glow2 { width:350px; height:350px; background:var(--navy); bottom:-60px; right:-60px; background:var(--gold1); }
+
+.hero-inner { position:relative; z-index:2; max-width:750px; }
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:10px;
+  border: 1px solid var(--border);
+  background: rgba(196,154,78,0.1);
+  color: var(--gold3);
+  font-size:10.5px; letter-spacing:0.28em; text-transform:uppercase; font-weight:600;
+  padding: 8px 22px; border-radius:100px; margin-bottom:36px;
+  animation: fadeUp 0.7s ease both;
+}
+.hero-badge .dot { width:7px; height:7px; background:var(--gold3); border-radius:50%; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(1.5);} }
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 10vw, 96px);
+  font-weight:900; line-height:0.95; margin-bottom:18px;
+  animation: fadeUp 0.7s 0.15s ease both;
+}
+.hero-name .first { display:block; color: var(--cream); }
+.hero-name .last  {
+  display:block; font-style:italic;
+  background: linear-gradient(135deg, var(--gold3), var(--gold4), var(--gold3));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+
+.hero-rule {
+  width:80px; height:2px; margin:0 auto 22px;
+  background: linear-gradient(to right, transparent, var(--gold3), transparent);
+  animation: fadeUp 0.7s 0.22s ease both;
+}
+
+.hero-title {
+  font-size:12px; color:var(--muted); letter-spacing:0.25em; text-transform:uppercase;
+  margin-bottom:28px; animation: fadeUp 0.7s 0.28s ease both;
+}
+
+.hero-bio {
+  font-size:16px; line-height:1.85; color:rgba(245,240,232,0.75);
+  max-width:560px; margin:0 auto 48px; font-weight:300;
+  animation: fadeUp 0.7s 0.35s ease both;
+}
+
+.hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; animation: fadeUp 0.7s 0.45s ease both; }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold2), var(--gold3));
+  color: var(--cream); border:none; padding:14px 36px;
+  font-family:'Jost',sans-serif; font-size:12.5px; font-weight:700;
+  letter-spacing:0.1em; text-transform:uppercase; border-radius:100px; cursor:pointer;
+  box-shadow: 0 8px 28px rgba(139,90,30,0.45);
+  transition: transform 0.2s, box-shadow 0.2s; text-decoration:none; display:inline-block;
+}
+.btn-gold:hover { transform:translateY(-3px); box-shadow:0 14px 36px rgba(139,90,30,0.55); }
+
+.btn-ghost {
+  background:transparent; color:var(--gold3);
+  border: 1.5px solid var(--border); padding:14px 36px;
+  font-family:'Jost',sans-serif; font-size:12.5px; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; border-radius:100px; cursor:pointer;
+  transition: background 0.2s, border-color 0.2s; text-decoration:none; display:inline-block;
+}
+.btn-ghost:hover { background:rgba(196,154,78,0.1); border-color:var(--gold3); }
+
+.scroll-hint {
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:var(--muted); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; z-index:2;
+}
+.scroll-line { width:1px; height:40px; background:linear-gradient(to bottom, var(--gold3), transparent); animation:drop 1.6s ease-in-out infinite; }
+@keyframes drop { 0%{transform:scaleY(0);transform-origin:top;opacity:0;} 45%{transform:scaleY(1);transform-origin:top;opacity:1;} 80%{transform:scaleY(1);transform-origin:bottom;opacity:1;} 100%{transform:scaleY(0);transform-origin:bottom;opacity:0;} }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+
+/* ══ SECTIONS BASE ══ */
+section { padding: 90px 24px; }
+.wrap { max-width:1000px; margin:0 auto; }
+
+.s-label {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:10px; font-weight:700; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--gold3); margin-bottom:14px;
+}
+.s-label::before { content:''; display:block; width:28px; height:2px; background:var(--gold3); border-radius:2px; }
+
+.s-title {
+  font-family:'Playfair Display', serif;
+  font-size: clamp(32px,5vw,50px); font-weight:700; line-height:1.15;
+  color:var(--cream); margin-bottom:14px;
+}
+.s-sub { font-size:14.5px; line-height:1.75; color:var(--muted); max-width:520px; font-weight:300; }
+
+.divider { width:60px; height:2px; background:linear-gradient(to right,var(--gold2),var(--gold3)); border-radius:2px; margin:20px 0 48px; }
+
+/* ══ ABOUT ══ */
+#about { background: var(--navy); }
+
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+@media(max-width:700px){ .about-grid{grid-template-columns:1fr;gap:36px;} }
+
+.about-card {
+  background: linear-gradient(145deg, var(--gold1), var(--gold2), var(--navy));
+  border-radius:28px; padding:44px 36px; text-align:center;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  position:relative; overflow:hidden;
+}
+.about-card::before {
+  content:''; position:absolute; top:-60px; right:-60px;
+  width:200px; height:200px; border-radius:50%;
+  background:rgba(196,154,78,0.12);
+}
+.mono {
+  width:88px; height:88px; border-radius:50%;
+  background:rgba(245,240,232,0.12);
+  border: 2px solid var(--gold3);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',serif; font-size:36px; font-weight:700; font-style:italic;
+  color:var(--gold4); margin:0 auto 18px; position:relative; z-index:1;
+}
+.card-name { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--cream); margin-bottom:6px; position:relative;z-index:1; }
+.card-role { font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold3); margin-bottom:28px; position:relative;z-index:1; }
+.card-line { height:1px; background:rgba(196,154,78,0.3); margin-bottom:22px; position:relative;z-index:1; }
+.stats { display:flex; justify-content:space-around; position:relative;z-index:1; }
+.stat-num { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:var(--gold4); display:block; }
+.stat-lbl { font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); }
+
+.about-text h3 { font-family:'Playfair Display',serif; font-size:22px; color:var(--cream); margin-bottom:14px; }
+.about-text p { font-size:14px; line-height:1.85; color:var(--muted); margin-bottom:14px; font-weight:300; }
+.traits { list-style:none; display:flex; flex-direction:column; gap:11px; margin-top:10px; }
+.traits li { display:flex; align-items:center; gap:12px; font-size:13.5px; color:var(--cream); font-weight:500; }
+.trait-dot { width:10px; height:10px; border-radius:50%; background:var(--gold3); flex-shrink:0; }
+
+/* ══ SKILLS ══ */
+#skills { background: var(--navy2); }
+
+.skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(195px,1fr)); gap:18px; }
+
+.skill-card {
+  background: rgba(46,26,71,0.8);
+  border: 1px solid var(--border);
+  border-radius:20px; padding:26px 20px; text-align:center;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  position:relative; overflow:hidden;
+}
+.skill-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px; border-radius:20px 20px 0 0;
+  background:linear-gradient(to right, var(--gold2), var(--gold3));
+}
+.skill-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,0.35); border-color:var(--gold3); }
+
+.skill-icon { font-size:28px; margin-bottom:12px; display:block; }
+.skill-name { font-size:13px; font-weight:700; color:var(--cream); margin-bottom:6px; letter-spacing:0.03em; }
+.skill-desc { font-size:11px; color:var(--muted); line-height:1.5; }
+
+/* ══ EXPERIENCE ══ */
+#experience { background: var(--navy); }
+
+.exp-timeline { position:relative; padding-left:50px; margin-top:8px; }
+.exp-timeline::before {
+  content:''; position:absolute; left:17px; top:0; bottom:0; width:2px;
+  background: linear-gradient(to bottom, var(--gold2), var(--gold3), var(--gold2));
+  border-radius:2px;
+}
+
+.exp-entry { position:relative; margin-bottom:44px; }
+.exp-entry:last-child { margin-bottom:0; }
+
+.exp-dot {
+  position:absolute; left:-41px; top:14px;
+  width:16px; height:16px; border-radius:50%;
+  background:var(--gold3); border:3px solid var(--navy);
+  box-shadow: 0 0 0 3px var(--gold3);
+}
+
+.exp-card {
+  background: rgba(46,26,71,0.7);
+  border: 1px solid var(--border);
+  border-radius:20px; padding:26px 26px 22px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.exp-card:hover { transform:translateX(6px); border-color:var(--gold3); }
+
+.exp-head { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+.exp-role { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--cream); }
+.exp-date {
+  font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--gold3); background:rgba(196,154,78,0.12); border:1px solid var(--border);
+  padding:5px 14px; border-radius:100px;
+}
+.exp-desc { font-size:13.5px; line-height:1.8; color:var(--muted); font-weight:300; }
+.exp-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+.exp-tag {
+  font-size:10.5px; font-weight:600; padding:4px 13px; border-radius:100px;
+  color:var(--gold3); background:rgba(196,154,78,0.1); border:1px solid var(--border);
+  letter-spacing:0.05em;
+}
+
+/* ══ SERVICES ══ */
+#services {
+  background: linear-gradient(145deg, var(--navy2) 0%, #12082A 50%, var(--navy) 100%);
+  position:relative; overflow:hidden;
+}
+#services::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(139,90,30,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 30%, rgba(196,154,78,0.08) 0%, transparent 60%);
+}
+
+.services-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; position:relative;z-index:1; }
+
+.svc-card {
+  background: rgba(46,26,71,0.5);
+  border: 1px solid var(--border);
+  border-radius:22px; padding:32px 26px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s, background 0.25s, border-color 0.25s;
+}
+.svc-card:hover { transform:translateY(-6px); background:rgba(46,26,71,0.8); border-color:var(--gold3); }
+
+.svc-num { font-family:'Playfair Display',serif; font-size:44px; font-weight:900; font-style:italic; color:var(--gold3); opacity:0.15; line-height:1; margin-bottom:6px; }
+.svc-icon { font-size:26px; margin-bottom:14px; display:block; }
+.svc-title { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--cream); margin-bottom:10px; }
+.svc-desc { font-size:13px; line-height:1.75; color:var(--muted); }
+
+/* ══ WHY ME ══ */
+#why { background: var(--navy); }
+
+.why-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+@media(max-width:700px){ .why-grid{grid-template-columns:1fr;gap:36px;} }
+
+.why-cards { display:flex; flex-direction:column; gap:16px; }
+.why-card {
+  background: rgba(46,26,71,0.6); border:1px solid var(--border); border-radius:16px;
+  padding:20px 22px; display:flex; gap:16px; align-items:flex-start;
+  transition:transform 0.2s, border-color 0.2s;
+}
+.why-card:hover { transform:translateX(6px); border-color:var(--gold3); }
+.why-icon { width:44px; height:44px; border-radius:12px; background:rgba(196,154,78,0.12); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.why-card-title { font-size:14px; font-weight:700; color:var(--cream); margin-bottom:4px; }
+.why-card-text { font-size:12.5px; line-height:1.65; color:var(--muted); }
+
+.why-quote {
+  background: linear-gradient(145deg, var(--gold1) 0%, var(--gold2) 50%, var(--navy) 100%);
+  border: 1px solid var(--border);
+  border-radius:28px; padding:44px 36px; text-align:center;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+}
+.big-q { font-family:'Playfair Display',serif; font-size:80px; font-weight:900; color:var(--gold3); opacity:0.2; line-height:0.9; margin-bottom:-16px; }
+.quote-t { font-family:'Playfair Display',serif; font-size:20px; font-style:italic; font-weight:400; color:var(--cream); line-height:1.6; margin-bottom:18px; }
+.quote-a { font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold3); }
+
+/* ══ CONTACT ══ */
+#contact { background: var(--navy2); }
+
+.contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+@media(max-width:700px){ .contact-layout{grid-template-columns:1fr;gap:36px;} }
+
+.contact-items { display:flex; flex-direction:column; gap:16px; }
+.c-item {
+  display:flex; align-items:center; gap:16px; padding:18px 20px;
+  background:rgba(46,26,71,0.6); border:1px solid var(--border); border-radius:16px;
+  transition: border-color 0.2s;
+}
+.c-item:hover { border-color:var(--gold3); }
+.c-icon { width:44px; height:44px; border-radius:12px; background:rgba(196,154,78,0.12); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+.c-lbl { font-size:9.5px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold3); margin-bottom:3px; font-weight:600; }
+.c-val { font-size:13.5px; font-weight:600; color:var(--cream); }
+
+.contact-form { display:flex; flex-direction:column; gap:14px; }
+.f-label { font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold3); display:block; margin-bottom:5px; }
+.f-input, .f-textarea {
+  width:100%; font-family:'Jost',sans-serif; font-size:14px;
+  padding:13px 16px; border:1.5px solid var(--border); border-radius:12px;
+  background:rgba(46,26,71,0.6); color:var(--cream); outline:none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.f-input::placeholder, .f-textarea::placeholder { color:rgba(245,240,232,0.3); }
+.f-input:focus, .f-textarea:focus { border-color:var(--gold3); background:rgba(46,26,71,0.9); box-shadow:0 0 0 4px rgba(196,154,78,0.1); }
+.f-textarea { min-height:110px; resize:vertical; }
+.btn-submit {
+  width:100%; background:linear-gradient(135deg, var(--gold1), var(--gold3));
+  color:var(--cream); border:none; padding:15px;
+  font-family:'Jost',sans-serif; font-size:13px; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase; border-radius:12px; cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,0.3); transition:transform 0.2s, box-shadow 0.2s;
+}
+.btn-submit:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(196,154,78,0.25); }
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--navy2); padding:52px 24px; text-align:center; position:relative; overflow:hidden;
+  border-top: 1px solid var(--border);
+}
+footer::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background: linear-gradient(to right, var(--gold1), var(--gold3), var(--gold4), var(--gold3), var(--gold1));
+}
+.footer-logo { font-family:'Playfair Display',serif; font-size:34px; font-weight:700; font-style:italic; color:var(--gold3); margin-bottom:8px; }
+.footer-tag { font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:24px; }
+.footer-nav { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-bottom:28px; }
+.footer-nav a { font-size:11px; color:var(--muted); text-decoration:none; letter-spacing:0.12em; text-transform:uppercase; transition:color 0.2s; }
+.footer-nav a:hover { color:var(--gold3); }
+.footer-copy { font-size:11px; color:rgba(245,240,232,0.2); }
+
+/* ══ section bg alternating ══ */
+#services .s-label, #services .s-title, #services .s-sub { position:relative;z-index:1; }
+#services .divider { position:relative;z-index:1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Charirose Padua</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="glow glow1"></div>
+  <div class="glow glow2"></div>
+  <div class="hero-ring ring1"></div>
+  <div class="hero-ring ring2"></div>
+  <div class="hero-ring ring3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> Open to Work · Remote &amp; Freelance</div>
+    <h1 class="hero-name">
+      <span class="first">Charirose</span>
+      <span class="last">Padua</span>
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-title">Virtual Assistant &nbsp;·&nbsp; Entry Level &nbsp;·&nbsp; Philippines</p>
+    <p class="hero-bio">Hardworking, organized, and eager to learn. I help businesses stay on track with reliable admin support, scheduling, and communication — and I deliver quality work every single time.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-gold">Hire Me ✦</a>
+      <a href="#experience" class="btn-ghost">View My Work</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="s-label">About Me</div>
+    <h2 class="s-title">Passionate about<br>organized, reliable work.</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="mono">CP</div>
+        <div class="card-name">Charirose Padua</div>
+        <div class="card-role">Virtual Assistant · Entry Level · 27 yrs old</div>
+        <div class="card-line"></div>
+        <div class="stats">
+          <div><span class="stat-num">3+</span><span class="stat-lbl">Jobs Held</span></div>
+          <div><span class="stat-num">7+</span><span class="stat-lbl">Tools Known</span></div>
+          <div><span class="stat-num">100%</span><span class="stat-lbl">Dedicated</span></div>
+        </div>
+      </div>
+      <div class="about-text">
+        <h3>Hi! I'm Rose 👋</h3>
+        <p>I'm an aspiring Entry-Level Virtual Assistant based in the Philippines. While I may not have remote work experience yet, I bring a strong foundation in customer service, sales, and people management — ready to channel all of that into helping your business thrive.</p>
+        <p>I'm passionate about staying organized, communicating clearly, and making sure nothing falls through the cracks. Fast learner. Detail-oriented. Always showing up.</p>
+        <ul class="traits">
+          <li><span class="trait-dot"></span>Hardworking &amp; Reliable</li>
+          <li><span class="trait-dot"></span>Organized &amp; Detail-Oriented</li>
+          <li><span class="trait-dot"></span>Fast Learner &amp; Tech-Comfortable</li>
+          <li><span class="trait-dot"></span>Strong Communication Skills</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="s-label">Tools &amp; Skills</div>
+    <h2 class="s-title">What I Work With</h2>
+    <p class="s-sub">Confident in a growing range of digital tools used by modern remote teams.</p>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card"><span class="skill-icon">📅</span><div class="skill-name">Google Calendar</div><div class="skill-desc">Scheduling, reminders, event coordination</div></div>
+      <div class="skill-card"><span class="skill-icon">💬</span><div class="skill-name">Slack</div><div class="skill-desc">Team communication &amp; workspace management</div></div>
+      <div class="skill-card"><span class="skill-icon">🔗</span><div class="skill-name">Calendly</div><div class="skill-desc">Appointment booking &amp; meeting scheduling</div></div>
+      <div class="skill-card"><span class="skill-icon">📊</span><div class="skill-name">Microsoft Excel</div><div class="skill-desc">Data entry, spreadsheets &amp; basic formulas</div></div>
+      <div class="skill-card"><span class="skill-icon">📨</span><div class="skill-name">Email Management</div><div class="skill-desc">Inbox organization, drafting &amp; follow-ups</div></div>
+      <div class="skill-card"><span class="skill-icon">🎨</span><div class="skill-name">Canva (Basic)</div><div class="skill-desc">Presentations, graphics &amp; social content</div></div>
+      <div class="skill-card"><span class="skill-icon">📑</span><div class="skill-name">MS PowerPoint</div><div class="skill-desc">Slide decks, presentations &amp; reports</div></div>
+      <div class="skill-card"><span class="skill-icon">🗂️</span><div class="skill-name">Basic CRM</div><div class="skill-desc">Contact management &amp; client tracking</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="s-label">Experience</div>
+    <h2 class="s-title">My Work History</h2>
+    <p class="s-sub">Every role shaped my communication, organization, and service skills.</p>
+    <div class="divider"></div>
+    <div class="exp-timeline">
+
+      <div class="exp-entry">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-head">
+            <div class="exp-role">Customer Engagement Caller</div>
+            <div class="exp-date">Sept 2025 – Oct 2025</div>
+          </div>
+          <p class="exp-desc">Handled outbound customer calls to build engagement and relay product and service information clearly. Developed strong verbal communication skills, learned to handle objections professionally, and maintained accurate call logs and notes.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Outbound Calling</span>
+            <span class="exp-tag">Customer Communication</span>
+            <span class="exp-tag">Data Logging</span>
+            <span class="exp-tag">CRM Usage</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-head">
+            <div class="exp-role">Sales Promoter</div>
+            <div class="exp-date">Nov 2020 – May 2021</div>
+          </div>
+          <p class="exp-desc">Promoted products directly to customers in a retail environment. Built rapport with new and repeat customers, communicated product value effectively, and consistently met promotional targets. Developed organizational and multitasking skills in a fast-paced setting.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Sales &amp; Promotion</span>
+            <span class="exp-tag">Customer Service</span>
+            <span class="exp-tag">Target Achievement</span>
+            <span class="exp-tag">Product Knowledge</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-head">
+            <div class="exp-role">Bus Attendant</div>
+            <div class="exp-date">Feb 2018 – Jan 2019</div>
+          </div>
+          <p class="exp-desc">Assisted passengers with boarding, seating, and general comfort during routes. Handled coordination between passengers and drivers, ensured schedules were followed, and maintained a professional, service-oriented presence throughout each trip.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Passenger Assistance</span>
+            <span class="exp-tag">Scheduling</span>
+            <span class="exp-tag">Coordination</span>
+            <span class="exp-tag">Professionalism</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="s-label">Services</div>
+    <h2 class="s-title">What I Can Do<br>For Your Business</h2>
+    <p class="s-sub">Reliable virtual support across tasks that keep your business running smoothly.</p>
+    <div class="divider"></div>
+    <div class="services-grid">
+      <div class="svc-card"><div class="svc-num">01</div><span class="svc-icon">📬</span><div class="svc-title">Email &amp; Inbox Management</div><div class="svc-desc">Organize, respond, and manage your inbox so you never miss an important message.</div></div>
+      <div class="svc-card"><div class="svc-num">02</div><span class="svc-icon">📆</span><div class="svc-title">Calendar &amp; Scheduling</div><div class="svc-desc">Manage appointments, set up meetings via Calendly, and keep your schedule conflict-free.</div></div>
+      <div class="svc-card"><div class="svc-num">03</div><span class="svc-icon">📋</span><div class="svc-title">Data Entry &amp; Organization</div><div class="svc-desc">Accurate, fast data entry in spreadsheets, CRM, and documents with zero mess.</div></div>
+      <div class="svc-card"><div class="svc-num">04</div><span class="svc-icon">💼</span><div class="svc-title">Admin &amp; Office Support</div><div class="svc-desc">General virtual assistance, document prep, file management, and basic reports.</div></div>
+      <div class="svc-card"><div class="svc-num">05</div><span class="svc-icon">🎨</span><div class="svc-title">Basic Content &amp; Slides</div><div class="svc-desc">Create presentations in PowerPoint and simple graphics using Canva.</div></div>
+      <div class="svc-card"><div class="svc-num">06</div><span class="svc-icon">🗣️</span><div class="svc-title">Customer Communication</div><div class="svc-desc">Handle inquiries, follow-ups, and basic customer engagement through chat or email.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section id="why">
+  <div class="wrap">
+    <div class="s-label">Why Choose Me</div>
+    <h2 class="s-title">What Makes Me<br>a Great Hire</h2>
+    <div class="divider"></div>
+    <div class="why-grid">
+      <div class="why-cards">
+        <div class="why-card"><div class="why-icon">🎯</div><div><div class="why-card-title">Detail-Oriented</div><div class="why-card-text">I catch the small stuff before it becomes a big problem. Accuracy is my standard.</div></div></div>
+        <div class="why-card"><div class="why-icon">⚡</div><div><div class="why-card-title">Fast Learner</div><div class="why-card-text">New tools, new workflows, new systems — I adapt quickly and hit the ground running.</div></div></div>
+        <div class="why-card"><div class="why-icon">🤝</div><div><div class="why-card-title">Reliable &amp; Committed</div><div class="why-card-text">Deadlines matter. I show up, follow through, and deliver quality without being chased.</div></div></div>
+        <div class="why-card"><div class="why-icon">💬</div><div><div class="why-card-title">Clear Communicator</div><div class="why-card-text">I keep you updated, ask the right questions, and never leave you guessing on status.</div></div></div>
+      </div>
+      <div class="why-quote">
+        <div class="big-q">"</div>
+        <div class="quote-t">Quality is not just what I deliver — it's how I approach every single task, no matter how small.</div>
+        <div class="quote-a">— Charirose Padua</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="s-label">Get In Touch</div>
+    <h2 class="s-title">Let's Work Together!</h2>
+    <p class="s-sub">Available for remote and freelance opportunities. Reach out and let's talk!</p>
+    <div class="divider"></div>
+    <div class="contact-layout">
+      <div class="contact-items">
+        <div class="c-item"><div class="c-icon">📍</div><div><div class="c-lbl">Location</div><div class="c-val">Cagayan de Oro, Philippines</div></div></div>
+        <div class="c-item"><div class="c-icon">📧</div><div><div class="c-lbl">Email</div><div class="c-val">paduacharirose7@gmail.com</div></div></div>
+        <div class="c-item"><div class="c-icon">💼</div><div><div class="c-lbl">Position Sought</div><div class="c-val">Virtual Assistant · Entry Level</div></div></div>
+        <div class="c-item"><div class="c-icon">🌐</div><div><div class="c-lbl">Work Setup</div><div class="c-val">Remote / Freelance / Full-time</div></div></div>
+        <div class="c-item"><div class="c-icon">✅</div><div><div class="c-lbl">Availability</div><div class="c-val">Available Now · Immediate Start</div></div></div>
+      </div>
+      <div class="contact-form">
+        <div><label class="f-label">Your Name</label><input class="f-input" type="text" placeholder="e.g. Jane Smith" /></div>
+        <div><label class="f-label">Email Address</label><input class="f-input" type="email" placeholder="jane@company.com" /></div>
+        <div><label class="f-label">Message</label><textarea class="f-textarea" placeholder="Tell me about the role or project you need help with..."></textarea></div>
+        <button class="btn-submit">Send Message ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Charirose Padua</div>
+  <div class="footer-tag">Virtual Assistant · Organized · Reliable · Ready to Work</div>
+  <div class="footer-nav">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#services">Services</a>
+    <a href="#why">Why Me</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Charirose Padua — Virtual Assistant Portfolio</div>
+</footer>
+
+</body>
+</html>
